@@ -33,6 +33,7 @@ jobs:
         with:
           config: baseUrl=${{env.MSM_UI_URL}},pageLoadTimeout=100000
           install: false
+          browser: firefox
           start: yarn dev
           spec: cypress/e2e/${{ matrix.groups }}/**/*.spec.ts
           wait-on: ${{env.MSM_UI_URL}}/login
