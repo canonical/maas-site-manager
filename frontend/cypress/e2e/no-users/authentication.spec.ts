@@ -3,8 +3,8 @@ import { scenarios } from "../../../src/mocks/scenarios";
 import { EXTRA_LONG_TIMEOUT } from "../../constants";
 
 const login = () => {
-  cy.findByRole("textbox", { name: /email/i, timeout: 30000 }).type(Cypress.env("email"));
-  cy.findByLabelText(/password/i).type(Cypress.env("password"));
+  cy.findByRole("textbox", { name: /email/i, timeout: 30000 }).type(Cypress.expose("email"));
+  cy.findByLabelText(/password/i).type(Cypress.expose("password"));
   cy.findByRole("button", { name: /login/i }).click();
 };
 

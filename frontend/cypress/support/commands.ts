@@ -2,8 +2,8 @@ import "@testing-library/cypress/add-commands";
 
 Cypress.Commands.add("login", (options = {}) => {
   const defaultOptions = {
-    email: Cypress.env("email"),
-    password: Cypress.env("password"),
+    email: Cypress.expose("email"),
+    password: Cypress.expose("password"),
   };
 
   const { email, password } = {
